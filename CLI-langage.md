@@ -128,32 +128,37 @@ Tenant will be created as a new root.
 ## Create a Site
 Site must be child of a Tenant.
 ```
-+site:[name]@[orientation]  
-+si:[name]@[orientation]
++site:[name]  
++si:[name]
 ```
 
 ## Create a Building
 Building must be child of a Site.  
 *`[pos]` is a Vector2 [x,y] (m,m)  
-`[size]` is a Vector3 [width,length,height] (m,m,m)*  
+`[rotation]` is the rotation of the building around its lower left corner, in degree  
+`[size]` is a Vector3 [width,length,height] (m,m,m)  
+`[template]` is the name (slug) of the building template*  
 ```
-+building:[name]@[pos]@[size]  
-+bd:[name]@[pos]@[size]
++building:[name]@[pos]@[rotation]@[size]  
++building:[name]@[pos]@[rotation]@[template]  
++bd:[name]@[pos]@[rotation]@[size]
++bd:[name]@[pos]@[rotation]@[template]
 ```
 
 ## Create a Room
 Room must be child of a building.  
 Its name will be displayed in the center of the room in its local coordinates system.  
 *`[pos]` is a Vector2 [x,y] (m,m)  
-`[size]` is a Vector3 [width,length,height] (m,m,m)
+`[rotation]` is the rotation of the building around its lower left corner, in degree  
+`[size]` is a Vector3 [width,length,height] (m,m,m)  
+`[axisOrientation]` defines the orientation of the rows and columns. It can be any combinason of [+/-]x[+/-]y. eg: +x+y or -x+y  
 `[template]` is the name of the room template  
-`[orientation]` is more precise than the building's one: you have to specify the direction of the rows/columns: [+/-X][+/-Y]. eg: +E+N or -W+S  
 `[floorUnit]` is optionnal: by default set to "t" (tiles), can also be m (meters) or f (feet)*  
 ```
-+room:[name]@[pos]@[size]@[orientation]@[floorUnit]  
-+room:[name]@[pos]@[template]
-+ro:[name]@[pos]@[size]@[orientation]@[floorUnit]  
-+ro:[name]@[pos]@[template]
++room:[name]@[pos]@[rotation]@[size]@[axisOrientation]@[floorUnit]  
++room:[name]@[pos]@[rotation]@[template]
++ro:[name]@[pos]@[rotation]@[size]@[axisOrientation]@[floorUnit]  
++ro:[name]@[pos]@[rotation]@[template]
 ```
 
 ## Create a Rack
