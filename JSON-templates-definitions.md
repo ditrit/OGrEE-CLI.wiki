@@ -16,7 +16,8 @@
   "slug"     : "",
   "category" : "building",
   "sizeWDHm" : [0,0,0],
-  "vertices" : []
+  "vertices" : [],
+  "center"   : [0,0]
 }
 ```
 Type     | Attribute       | Comment
@@ -24,7 +25,8 @@ Type     | Attribute       | Comment
 string   | slug            | Name used for using the template, without spaces or points.
 string   | category        | Defines which template it is. "building" is mandatory here.
 float[3] | sizeWDHm        | Size of the room in meter : [width,depth,height].
-int[2][] | vertices        | Coordinates of the corners of the building
+int[2][] | vertices        | Coordinates of the corners of the building in cm.
+int[2]   | center          | The coordinates [x,y] in cm of the center of the building. Used to display the building's name.
 
 # Room template
 ```json
@@ -42,7 +44,8 @@ int[2][] | vertices        | Coordinates of the corners of the building
   "tiles"           : [],
   "rows"            : [],
   "vertices"        : [],
-  "tileAngle"       : 0
+  "tileAngle"       : 0,
+  "center"          : [0,0]
 }
 ```  
 Type     | Attribute       | Comment
@@ -59,8 +62,9 @@ struct[] | pillars         | Pillars in the room ([See below](#Pillars-definitio
 struct[] | colors          | Custom colors used only in the current json template. ([See below](#Colors-definition))
 struct[] | tiles           | Tiles definition. ([See below](#Tiles-definition))
 struct[] | rows            | Not implemented yet. ([See below](#Aisles-definition))
-int[2][] | vertices        | Coordinates of the corners of the room
-float    | tileAngle       | Rotation angle of all tiles
+int[2][] | vertices        | Coordinates of the corners of the room in cm.
+float    | tileAngle       | Rotation angle of all tiles.
+int[2]   | center          | The coordinates [x,y] in cm of the center of the building. Used to display the building's name.
 
 
 
