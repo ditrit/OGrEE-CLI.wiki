@@ -94,7 +94,7 @@ Type     | Attribute   | Comment
 ---------|-------------|----------
 float[2] | centerXY    | Position of the center of the pillar, [x, y] in meters.
 float[2] | sizeXY      | Width of the pillar, [x, y] in meters.
-string   | rotation    | Angle of the pillar in the room.
+float    | rotation    | Angle of the pillar in the room.
 
 ## Tiles definition
 ```json
